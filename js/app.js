@@ -292,16 +292,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const filtrados = categoriaFiltro === "todos"
       ? SISTEMAS_POS
-      : SISTEMAS_POS.filter(s => s.categoria === categoriaFiltro);
+      : categoriaFiltro === "google"
+        ? SISTEMAS_POS.filter(s => s.stack === "google")
+        : SISTEMAS_POS.filter(s => s.categoria === categoriaFiltro);
 
     filtrados.forEach((sistema, index) => {
-      const msgSistema = `Hola, me interesa el *${sistema.nombre}* que vi en tu web. Quisiera conocer el precio y ver un video de cómo funciona.`;
+      const esGoogle = sistema.stack === "google";
+      const badgeStack = esGoogle
+        ? `<span class="stack-pill stack-google">Sin Hosting · Google Sheets</span>`
+        : `<span class="stack-pill stack-php">PHP 8 + MySQL</span>`;
+
+      const msgSistema = `Hola, me interesa el *${sistema.nombre}* (${esGoogle ? "Versión Sin Hosting - Google Apps Script" : "Versión PHP + MySQL"}) que vi en tu web. Quisiera conocer el precio y ver cómo funciona.`;
       
       const card = document.createElement("article");
       card.className = "pos-card";
       card.style.animationDelay = `${index * 0.06}s`;
 
-card.innerHTML = `
+      card.innerHTML = `
         <div class="pos-card-thumb img-skeleton" data-id="${sistema.id}" title="Ver módulos de ${sistema.nombre}">
           <img src="${sistema.imagenPrincipal}" 
                alt="${sistema.nombre}" 
@@ -312,7 +319,10 @@ card.innerHTML = `
                onerror="this.src='https://placehold.co/600x360/e2e8f0/0B192C?text=${encodeURIComponent(sistema.nombre)}'; this.parentElement.classList.add('loaded');">
         </div>
         <div class="pos-card-body">
-          <span class="badge">${sistema.etiquetaCategoria}</span>
+          <div class="card-badges-row">
+            <span class="badge">${sistema.etiquetaCategoria}</span>
+            ${badgeStack}
+          </div>
           <h3>${sistema.nombre}</h3>
           <p class="pos-card-desc">${sistema.descripcionCorta}</p>
           <ul class="pos-benefits">
@@ -348,7 +358,7 @@ card.innerHTML = `
     });
   }
 
-grid.addEventListener("click", (e) => {
+  grid.addEventListener("click", (e) => {
     const trigger = e.target.closest(".btn-ver-detalle, .pos-card-thumb");
     if (!trigger) return;
 
@@ -357,7 +367,8 @@ grid.addEventListener("click", (e) => {
 
     sistemaActualModal = sistema;
 
-    document.getElementById("modal-categoria").textContent = sistema.etiquetaCategoria;
+    const etiquetaTech = sistema.stack === "google" ? "Sin Hosting (Google Apps Script)" : "PHP 8 + MySQL";
+    document.getElementById("modal-categoria").textContent = `${sistema.etiquetaCategoria} · ${etiquetaTech}`;
     document.getElementById("modal-titulo").textContent = sistema.nombre;
     document.getElementById("modal-descripcion").textContent = sistema.descripcionCorta;
     document.getElementById("modal-precio").textContent = sistema.precioTexto;
@@ -449,8 +460,9 @@ grid.addEventListener("click", (e) => {
     const rubro = document.getElementById("adv-rubro").value;
     const cajas = document.getElementById("adv-cajas").value;
     const prioridad = document.getElementById("adv-prioridad").value;
+    const infra = document.getElementById("adv-infra").value;
 
-    const mensaje = `Hola, usé el asesor de ${CONFIG_NEGOCIO.nombreMarca}:\n• *Negocio:* ${rubro}\n• *Equipos:* ${cajas}\n• *Prioridad:* ${prioridad}\n¿Qué sistema POS me recomiendas y cuál es su precio?`;
+    const mensaje = `Hola, usé el asesor de ${CONFIG_NEGOCIO.nombreMarca}:\n• *Negocio:* ${rubro}\n• *Equipos:* ${cajas}\n• *Prioridad:* ${prioridad}\n• *Alojamiento:* ${infra}\n¿Qué sistema me recomiendas y cuál es su precio?`;
     window.open(crearLinkWhatsApp(mensaje), "_blank");
   });
 

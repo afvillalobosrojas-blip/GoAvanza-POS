@@ -224,6 +224,7 @@
       <!-- Botones de Filtro -->
       <div class="filter-bar reveal" id="filtros-categoria">
         <button class="filter-btn active" data-categoria="todos">Todos los sistemas</button>
+        <button class="filter-btn" data-categoria="google">Sin Hosting (Google)</button>
         <button class="filter-btn" data-categoria="comida">Pollerías y Restaurantes</button>
         <button class="filter-btn" data-categoria="comercio">Minimarkets</button>
         <button class="filter-btn" data-categoria="servicios">Barberías</button>
@@ -281,6 +282,14 @@
               <option value="Pedidos, mesas o comisiones">Pedidos, mesas o comisiones</option>
             </select>
           </div>
+          <div class="form-group">
+            <label for="adv-infra">4. ¿Cómo prefieres alojarlo?</label>
+            <select id="adv-infra">
+              <option value="Sin hosting (Google Sheets + Drive - S/ 0/año)">Sin hosting · Google Sheets + Drive (S/ 0/año)</option>
+              <option value="Hosting propio (PHP 8 + MySQL)">Hosting propio · PHP 8 + MySQL</option>
+              <option value="No estoy seguro, quiero recomendación">No estoy seguro, quiero recomendación</option>
+            </select>
+          </div>
         </div>
 
         <button id="btn-enviar-asesor" class="btn btn-whatsapp btn-lg">
@@ -293,35 +302,70 @@
     </div>
   </section>
 
-  <!-- Tecnología -->
+<!-- Tecnología -->
   <section id="tecnologia" class="section">
     <div class="container">
       <div class="tech-wrapper reveal">
         <div class="tech-header">
-          <span class="badge">Tecnología detrás de GoAvanza</span>
-          <h2>Desarrollados en PHP puro con arquitectura MVC</h2>
-          <p>Cada sistema POS está programado desde cero sin librerías pesadas innecesarias. Esto permite alojar tu sistema en <strong>hostings compartidos económicos</strong>, mantener tus datos ordenados y lograr que funcione rápido en cualquier computadora.</p>
+          <span class="badge">Arquitecturas GoAvanza</span>
+          <h2>Dos tecnologías ligeras, cero gastos innecesarios</h2>
+          <p>Elige entre sistemas en <strong>PHP puro + MySQL</strong> para alto rendimiento en servidor propio, o soluciones <strong>Serverless con Google Apps Script</strong> con costo S/ 0 en hosting de por vida.</p>
         </div>
 
-        <!-- Bloque destacado de PHP -->
-        <div class="php-showcase">
-          <div class="php-logo-box" title="Desarrollado con PHP nativo">
-            <svg class="php-logo-svg" viewBox="0 0 120 62" width="104" height="54" role="img" aria-label="Logo oficial de PHP">
-              <defs>
-                <linearGradient id="phpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#8892BF"/>
-                  <stop offset="100%" stop-color="#4F5D95"/>
-                </linearGradient>
-              </defs>
-              <ellipse cx="60" cy="31" rx="57" ry="28" fill="url(#phpGrad)" stroke="#3b4675" stroke-width="2"/>
-              <ellipse cx="60" cy="31" rx="52" ry="24" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
-              <text x="60" y="40" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="800" font-style="italic" font-size="30" letter-spacing="-1">php</text>
-            </svg>
-          </div>
-          <div class="php-showcase-text">
-            <h3>¿Por qué usamos PHP nativo?</h3>
-            <p>A diferencia de plataformas pesadas que exigen servidores costosos cada mes, el código en <strong>PHP puro + MySQL</strong> responde al instante, consume mínimos recursos y reduce drásticamente el costo anual de mantener tu punto de venta en línea.</p>
-          </div>
+        <div class="tech-grid">
+          <!-- Tarjeta 1: PHP + MySQL -->
+          <article class="tech-card">
+            <div class="tech-card-head">
+              <div class="php-logo-box" title="Desarrollado con PHP nativo">
+                <svg class="php-logo-svg" viewBox="0 0 120 62" width="88" height="46" role="img" aria-label="Logo oficial de PHP">
+                  <defs>
+                    <linearGradient id="phpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#8892BF"/>
+                      <stop offset="100%" stop-color="#4F5D95"/>
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="60" cy="31" rx="57" ry="28" fill="url(#phpGrad)" stroke="#3b4675" stroke-width="2"/>
+                  <ellipse cx="60" cy="31" rx="52" ry="24" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+                  <text x="60" y="40" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="800" font-style="italic" font-size="30" letter-spacing="-1">php</text>
+                </svg>
+              </div>
+              <div>
+                <span class="stack-pill stack-php">PHP 8 Nativo + MySQL</span>
+                <h3>Alto rendimiento y multi-caja</h3>
+              </div>
+            </div>
+            <p class="tech-card-desc">Programados desde cero en arquitectura MVC sin frameworks pesados. Ideales para negocios con alto flujo diario de ventas.</p>
+            <ul class="tech-card-list">
+              <li>Funciona fluido en hostings compartidos económicos</li>
+              <li>Soporte para múltiples cajas simultáneas y facturación SUNAT</li>
+              <li>Base de datos relacional MySQL rápida y escalable</li>
+            </ul>
+          </article>
+
+          <!-- Tarjeta 2: Google Apps Script + Sheets + Drive -->
+          <article class="tech-card tech-card-google">
+            <div class="tech-card-head">
+              <div class="google-logo-box" title="Desarrollado con Google Apps Script, Sheets y Drive">
+                <svg viewBox="0 0 48 48" width="54" height="54" role="img" aria-label="Ecosistema Google Cloud Apps Script">
+                  <rect width="48" height="48" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+                  <path d="M15 14h12l6 6v14a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z" fill="#14B87A"/>
+                  <path d="M27 14v6h6" fill="#0fa16a"/>
+                  <line x1="17" y1="24" x2="29" y2="24" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                  <line x1="17" y1="29" x2="25" y2="29" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <span class="stack-pill stack-google">HTML5/JS + Google Apps Script</span>
+                <h3>Costo S/ 0 de Hosting de por vida</h3>
+              </div>
+            </div>
+            <p class="tech-card-desc">Aplicaciones web modernas conectadas directamente a tu cuenta gratuita de Google, sin alquiler de servidores ni dominios.</p>
+            <ul class="tech-card-list">
+              <li><strong>Cero gastos anuales:</strong> alojado en la nube gratuita de Google</li>
+              <li>Datos en <strong>Google Sheets</strong> y archivos/fotos en <strong>Google Drive</strong></li>
+              <li>Ideal para negocios que inician, inventarios, citas y control móvil</li>
+            </ul>
+          </article>
         </div>
       </div>
     </div>
@@ -331,10 +375,10 @@
   <section id="packs-dev" class="section bg-light reveal">
     <div class="container">
       <div class="dev-header">
-        <span class="badge">Código Fuente PHP 8 + MySQL</span>
+        <span class="badge">Código Fuente PHP 8 o Google Apps Script</span>
         <h2 class="section-title">Packs para Estudiantes, Programadores y Distribuidores</h2>
         <p class="section-subtitle">
-          Adquiere el código fuente limpio, sin dependencias pesadas y con guía de instalación en PDF para tus proyectos académicos, portafolio o para comercializar bajo tu propia marca.
+          Adquiere el código fuente limpio en <strong>PHP 8 + MySQL</strong> o <strong>HTML5/JS + Google Apps Script (Sin Hosting)</strong>, con guía de instalación en PDF para tus proyectos académicos, portafolio o para comercializar bajo tu propia marca.
         </p>
       </div>
 
@@ -352,7 +396,7 @@
             <p class="pack-desc">Ideal para aprender arquitectura MVC en PHP nativo, presentar proyectos o implementar 1 sistema.</p>
           </div>
           <ul class="pack-features">
-            <li>Código fuente completo de <strong>1 sistema POS a elección</strong></li>
+            <li>Código fuente completo de <strong>1 sistema a elección (PHP o Google Apps Script)</strong></li>
             <li>Base de datos MySQL (.sql) con datos de prueba</li>
             <li>Guía completa de instalación y despliegue en PDF</li>
             <li>Uso educativo o en 1 proyecto propio/cliente</li>
@@ -376,7 +420,7 @@
             <p class="pack-desc">Arma tu propio portafolio de soluciones POS y empieza a instalar sistemas a negocios locales.</p>
           </div>
           <ul class="pack-features">
-            <li>Código fuente de <strong>3 sistemas POS a elección</strong></li>
+            <li>Código fuente de <strong>3 sistemas a elección (PHP o Google Apps Script)</strong></li>
             <li>Guías completas en PDF y scripts SQL de cada sistema</li>
             <li><strong>Licencia Marca Blanca:</strong> cambia logo, nombre y colores</li>
             <li>Autorización para instalar y cobrar a tus clientes</li>
@@ -444,7 +488,7 @@
         </summary>
         <div class="faq-answer">
           <div class="faq-answer-inner">
-            <p>Sí. Al ser sistemas web alojados en tu propio hosting económico, puedes ingresar con tu usuario y clave desde tu teléfono en cualquier lugar para revisar cuánto va vendiendo tu caja.</p>
+            <p>Sí. Tanto en nuestros sistemas PHP (alojados en tu hosting económico) como en los sistemas Google Apps Script (sin costo de hosting), puedes ingresar desde tu teléfono en cualquier lugar para revisar las ventas y reportes de tu negocio.</p>
           </div>
         </div>
       </details>
