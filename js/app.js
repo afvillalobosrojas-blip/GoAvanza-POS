@@ -42,6 +42,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("nav-whatsapp").href = crearLinkWhatsApp(msgGeneral);
   document.getElementById("hero-whatsapp").href = crearLinkWhatsApp(msgGeneral);
   document.getElementById("float-whatsapp").href = crearLinkWhatsApp(msgGeneral);
+  const mobileMenuWa = document.getElementById("mobile-menu-whatsapp");
+  if (mobileMenuWa) mobileMenuWa.href = crearLinkWhatsApp(msgGeneral);
 
   // =========================================================
   // 0. VISOR LIGHTBOX (ZOOM PANTALLA COMPLETA)
@@ -464,7 +466,63 @@ grid.addEventListener("click", (e) => {
 
   document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
+// =========================================================
+  // 4. MENÚ DE NAVEGACIÓN MÓVIL
+  // =========================================================
+  function iniciarMenuMovil() {
+    const navToggle = document.getElementById("nav-toggle");
+    const navLinks = document.getElementById("nav-links");
+    const navBackdrop = document.getElementById("nav-backdrop");
+
+    if (!navToggle || !navLinks) return;
+
+    function abrirMenu() {
+      navLinks.classList.add("open");
+      if (navBackdrop) navBackdrop.classList.add("open");
+      navToggle.setAttribute("aria-expanded", "true");
+      navToggle.setAttribute("aria-label", "Cerrar menú de navegación");
+      document.body.style.overflow = "hidden";
+    }
+
+    function cerrarMenu() {
+      navLinks.classList.remove("open");
+      if (navBackdrop) navBackdrop.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Abrir menú de navegación");
+      if (!modal.classList.contains("open") && (!lightbox || !lightbox.classList.contains("open"))) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    navToggle.addEventListener("click", () => {
+      const estaAbierto = navLinks.classList.contains("open");
+      if (estaAbierto) cerrarMenu();
+      else abrirMenu();
+    });
+
+    navLinks.querySelectorAll("a").forEach(enlace => {
+      enlace.addEventListener("click", cerrarMenu);
+    });
+
+    if (navBackdrop) {
+      navBackdrop.addEventListener("click", cerrarMenu);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navLinks.classList.contains("open")) {
+        cerrarMenu();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 820 && navLinks.classList.contains("open")) {
+        cerrarMenu();
+      }
+    });
+  }
+
   // Inicializar componentes
+  iniciarMenuMovil();
   iniciarCarruselHero();
   iniciarAcordeonFAQ();
   renderizarCatalogo();
